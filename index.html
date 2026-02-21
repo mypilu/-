@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网络工作原理模拟器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>网络工作原理模拟器</h1>
+        <p>用可视化方式理解：ARP、DNS、TCP 三次握手、路由转发与数据传输。</p>
+      </header>
+
+      <section class="controls">
+        <label>
+          目标域名
+          <input id="domainInput" value="example.com" />
+        </label>
+        <button id="startBtn">开始模拟</button>
+        <button id="resetBtn" class="ghost">重置</button>
+      </section>
+
+      <section class="legend">
+        <span><i class="dot client"></i>客户端</span>
+        <span><i class="dot router"></i>路由器</span>
+        <span><i class="dot dns"></i>DNS服务器</span>
+        <span><i class="dot server"></i>Web服务器</span>
+      </section>
+
+      <section class="canvas-wrap">
+        <svg id="network" viewBox="0 0 900 360" role="img" aria-label="网络拓扑图">
+          <line x1="130" y1="180" x2="350" y2="180" class="link" />
+          <line x1="420" y1="120" x2="680" y2="120" class="link" />
+          <line x1="420" y1="240" x2="680" y2="240" class="link" />
+
+          <g data-node="client" transform="translate(70 140)">
+            <rect width="120" height="80" rx="10" />
+            <text x="60" y="35" text-anchor="middle">客户端</text>
+            <text x="60" y="58" text-anchor="middle" class="small">192.168.1.10</text>
+          </g>
+
+          <g data-node="router" transform="translate(300 140)">
+            <rect width="120" height="80" rx="10" />
+            <text x="60" y="35" text-anchor="middle">路由器</text>
+            <text x="60" y="58" text-anchor="middle" class="small">网关 192.168.1.1</text>
+          </g>
+
+          <g data-node="dns" transform="translate(680 80)">
+            <rect width="140" height="80" rx="10" />
+            <text x="70" y="35" text-anchor="middle">DNS 服务器</text>
+            <text x="70" y="58" text-anchor="middle" class="small">8.8.8.8</text>
+          </g>
+
+          <g data-node="server" transform="translate(680 200)">
+            <rect width="140" height="80" rx="10" />
+            <text x="70" y="35" text-anchor="middle">Web 服务器</text>
+            <text x="70" y="58" text-anchor="middle" class="small" id="serverIp">93.184.216.34</text>
+          </g>
+
+          <circle id="packet" r="10" cx="130" cy="180" visibility="hidden" />
+        </svg>
+      </section>
+
+      <section>
+        <h2>协议日志</h2>
+        <ol id="log"></ol>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
